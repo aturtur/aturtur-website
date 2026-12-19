@@ -1,0 +1,221 @@
+:root {
+  --bg: #0a0a0b;
+  --fg: #f3f2ee;
+  --body: #b6b5b0;
+  --muted: #8a8985;
+  --line: rgba(255, 255, 255, .12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  position: relative;
+  display: grid;
+  height: 100vh;
+  height: 100svh;
+  margin: 0;
+  padding: 28px 22px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 5px;
+  border-radius: 1px;
+}
+
+/* Oversized logo sitting behind the content ---------------------------- */
+
+.bg-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 720px;
+  line-height: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.bg-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Centered content (logo is not part of the centering) ------------------ */
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 540px;
+  margin: auto;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 650;
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+.sub {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.about {
+  max-width: 46ch;
+  margin: clamp(20px, 3vh, 26px) 0 0;
+  color: var(--body);
+  font-size: clamp(15px, 3.8vw, 16px);
+  line-height: 1.7;
+}
+
+/* ar_Scripts ----------------------------------------------------------- */
+
+.tools {
+  width: 100%;
+  max-width: 440px;
+  margin-top: clamp(24px, 4vh, 34px);
+  padding-top: clamp(20px, 3vh, 28px);
+  border-top: 1px solid var(--line);
+}
+
+.tools-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.tools-desc {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tools-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 22px;
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+
+.tools-links a,
+.social-links a {
+  color: #d8d7d3;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.tools-links a::after,
+.social-links a::after {
+  content: " ↗";
+  color: var(--muted);
+  font-size: .78em;
+}
+
+.tools-links a:hover,
+.social-links a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+/* Socials -------------------------------------------------------------- */
+
+.social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(24px, 3.8vh, 32px);
+}
+
+.social-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 24px;
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+
+/* Small and short screens ---------------------------------------------- */
+
+@media (max-width: 400px) {
+  .sub {
+    font-size: 13px;
+  }
+
+  .tools-links {
+    gap: 6px 18px;
+  }
+
+  .social-links {
+    gap: 6px 18px;
+  }
+}
+
+@media (max-height: 700px) {
+  .sub {
+    margin-top: 10px;
+  }
+
+  .about {
+    margin-top: 14px;
+    line-height: 1.55;
+  }
+
+  .tools {
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+
+  .social {
+    margin-top: 16px;
+  }
+}
